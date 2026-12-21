@@ -4,8 +4,9 @@
 
 #include "displays.h"
 
-#define SCALE_LAPTOP_ONLY 1.0
-#define SCALE_WITH_EXTERNAL 1.05
+/* The laptop's own screen is smaller, so it gets the larger text. */
+#define SCALE_LAPTOP_ONLY 1.05
+#define SCALE_WITH_EXTERNAL 1.0
 
 /* Plugging in a monitor makes GNOME emit several changes in quick succession. */
 #define SETTLE_MS 1000

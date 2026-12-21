@@ -14,7 +14,7 @@
 > - In a screen, `-> P5` goes to page P5, or opens it if it is a dialog, sheet or pop-up; `=> P7` sends to part P7; `-> close` closes the dialog it is on.
 
 ## Overview
-Make text slightly larger on a GNOME laptop while an external monitor is connected (text scale 1.05), and put it back to 1.0 when the monitor is disconnected, without the user doing anything.
+Make text slightly larger on a GNOME laptop's own, smaller screen (text scale 1.05), and use 1.0 while an external monitor is connected, without the user doing anything.
 
 ## Parts
 ### P1: Laptop user
@@ -26,7 +26,7 @@ Make text slightly larger on a GNOME laptop while an external monitor is connect
 ### P2: Auto Font Fit
 - kind: job (work that runs on its own, on a schedule, a queue or an event, with no user waiting for it)
 - in: -
-- does: Sets the text scale to 1.05 when an external monitor is connected and to 1.0 when none is
+- does: Sets the text scale to 1.0 when an external monitor is connected and to 1.05 when none is
 - trigger: Login, and GNOME's signal that the displays changed
 - result: The text scale is written once per connect or disconnect; a failure shows a desktop notification that closes itself when a retry succeeds
 - tech.runtime: C with GLib/GIO, as a systemd user service
@@ -54,7 +54,7 @@ Make text slightly larger on a GNOME laptop while an external monitor is connect
 - S4 question by P2 [Auto Font Fit]: Has an external monitor come or gone since the last change?
   - "yes" -> S5
   - "no" -> S7
-- S5 step by P2 [Auto Font Fit]: Sets the text scale to 1.05 with an external monitor or 1.0 without
+- S5 step by P2 [Auto Font Fit]: Sets the text scale to 1.0 with an external monitor or 1.05 without
 - S6 question by P2 [Auto Font Fit]: Was the new text scale kept?
   - "yes" -> S7
   - "no" -> S8

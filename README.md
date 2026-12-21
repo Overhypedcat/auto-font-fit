@@ -1,10 +1,10 @@
 # Auto Font Fit
 
-Makes text slightly larger on a GNOME laptop while an external monitor is connected, and returns it to normal when the monitor is disconnected.
+Makes text slightly larger on a GNOME laptop's own screen, and returns it to normal while an external monitor is connected.
 
 ## Features
 
-- Text scale 1.05 with an external monitor, 1.0 without one.
+- Text scale 1.05 on the laptop alone, 1.0 with an external monitor.
 - Starts at login and works in the background.
 - A text size chosen by hand is left alone until a monitor is next connected or disconnected, or until the next login.
 - If the size cannot be changed, a notification gives the reason. It closes itself once a retry succeeds.
