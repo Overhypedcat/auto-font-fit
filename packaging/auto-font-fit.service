@@ -1,0 +1,12 @@
+[Unit]
+Description=Adjust the text size when an external monitor is connected
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/auto-font-fit
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
