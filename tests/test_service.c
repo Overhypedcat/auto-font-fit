@@ -91,15 +91,15 @@ static void run_for(guint ms) {
 #define SCALE_IS(value) (fabs(scale() - (value)) < 0.001)
 
 static void test_follows_monitor(void) {
-  WAIT_FOR(SCALE_IS(1.05));
+  WAIT_FOR(SCALE_IS(1.0));
 
   docked = TRUE;
   monitors_changed();
-  WAIT_FOR(SCALE_IS(1.0));
+  WAIT_FOR(SCALE_IS(1.05));
 
   docked = FALSE;
   monitors_changed();
-  WAIT_FOR(SCALE_IS(1.05));
+  WAIT_FOR(SCALE_IS(1.0));
 }
 
 static void test_burst_is_one_check(void) {
@@ -107,7 +107,7 @@ static void test_burst_is_one_check(void) {
   docked = TRUE;
   for (int i = 0; i < 50; i++)
     monitors_changed();
-  WAIT_FOR(SCALE_IS(1.0));
+  WAIT_FOR(SCALE_IS(1.05));
   run_for(1500);
   g_assert_cmpint(queries, ==, before + 1);
 }
@@ -135,7 +135,7 @@ static void test_error_shows_then_clears(void) {
                   "Could not ask GNOME which displays are connected: broken");
 
   failing = FALSE; /* no further signal: the retry has to notice */
-  WAIT_FOR(SCALE_IS(1.05) && closed == 1);
+  WAIT_FOR(SCALE_IS(1.0) && closed == 1);
   g_assert_cmpint(shown, ==, 1);
 }
 

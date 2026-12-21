@@ -1,6 +1,6 @@
 # Auto Font Fit
 
-A systemd user service that sets GNOME's text scale to 1.0 while an external monitor is connected and 1.05 otherwise (larger text for the smaller screen). `README.md` covers use and structure; `ante.md` is the Ante spec and follows the code.
+A systemd user service that sets GNOME's text scale to 1.05 while an external monitor is connected and 1.0 otherwise. `README.md` covers use and structure; `ante.md` is the Ante spec and follows the code.
 
 ## Commands
 
