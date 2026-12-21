@@ -38,3 +38,4 @@ This builds the program, installs it for the current user and starts it. No root
 - The text scale applies to all displays, including the laptop's own. GNOME has no per-monitor text scale.
 - GNOME's Large Text accessibility option uses the same setting, so connecting or disconnecting a monitor overrides it.
 - To see what it has done: `journalctl --user -u auto-font-fit`
+- Licensed under the MIT License; see `LICENSE`.
